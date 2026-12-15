@@ -34,8 +34,17 @@ Use Node.js 20.19+ or 22.12+.
 
 ```sh
 npm install
+npm run build:api
+npm run start:api
+```
+
+In another terminal, start the frontend:
+
+```sh
 npm run dev
 ```
+
+The Vite development server proxies `/api` requests to the Node API on port 3000, so the home-page demo can call it. Start both servers to try the button.
 
 The URL is embedded at build time and must be reachable by visitors' browsers; it is not a secret. Override it with an environment variable or an untracked `.env.local` file, for example `VITE_POCKETBASE_URL=http://127.0.0.1:8090` for a local server. If the URL is empty, Page 2 shows setup instructions. Configure any proxy or CORS restrictions to allow the site's origin.
 

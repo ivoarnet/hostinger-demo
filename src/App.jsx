@@ -73,6 +73,40 @@ function Messages() {
   )
 }
 
+function ApiDemo() {
+  const [result, setResult] = useState('')
+  const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
+
+  async function callApi() {
+    setLoading(true)
+    setResult('')
+    setError('')
+    try {
+      const response = await fetch('/api/hello')
+      const data = await response.json()
+      if (!response.ok) throw new Error(data.error || `API request failed (${response.status}).`)
+      setResult(JSON.stringify(data, null, 2))
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unable to reach the sample API.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return (
+    <section>
+      <h2>Try the sample Node API</h2>
+      <p>Call <code>GET /api/hello</code> and see its JSON response.</p>
+      <button disabled={loading} onClick={callApi} type="button">
+        {loading ? 'Calling API…' : 'Call sample API'}
+      </button>
+      {error && <p role="alert">{error}</p>}
+      {result && <pre role="status">{result}</pre>}
+    </section>
+  )
+}
+
 function App() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/'
 
@@ -84,7 +118,7 @@ function App() {
         <a href="/page2">Page 2</a>
       </nav>
       {path === '/' ? (
-        <><h1>Hostinger React demo</h1><p>Explore two static routes and a PocketBase API example.</p></>
+        <><h1>Hostinger React demo</h1><p>Explore two static routes and API examples.</p><ApiDemo /></>
       ) : path === '/page1' ? (
         <><h1>Page 1</h1><p>This is a static React page.</p></>
       ) : path === '/page2' ? (
