@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:api": "tsc -p tsconfig.server.json",
+    "start:api": "node dist-api/api.js",
     "lint": "oxlint",
     "preview": "vite preview"
   },
@@ -14,10 +16,12 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@types/node": "^22.20.8",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "oxlint": "^1.97.0",
+    "typescript": "^5.9.3",
     "vite": "^8.4.3"
   }
 }

@@ -4,13 +4,21 @@ A Vite/React static site with `/page1` and `/page2`. Page 2 lists and creates me
 
 ## Sample API
 
-The site also includes a standalone PHP endpoint at `GET /api/hello.php`. It returns JSON:
+The project also includes a separate Node.js API at `GET /api/hello`. It returns JSON:
 
 ```json
 {"message":"Hello from the sample API!"}
 ```
 
-PHP must be enabled on the hosting server. Vite does not execute PHP, so to try the endpoint locally, run `php -S 127.0.0.1:8000 -t public` and visit `http://127.0.0.1:8000/api/hello.php`. Other methods return HTTP 405.
+Build and run it separately from Vite:
+
+```sh
+npm run build:api
+npm run start:api
+curl http://localhost:3000/api/hello
+```
+
+Set `PORT` to change the default port (3000). Other methods on this endpoint return HTTP 405. The API requires a Node.js host or VPS; uploading the static Vite build to PHP shared hosting does not run it. Deploy the compiled `dist-api` directory with `package.json` and run `npm run start:api` on the Node host. If serving it under the site's domain, configure a reverse proxy for `/api/hello`.
 
 ## PocketBase setup
 
