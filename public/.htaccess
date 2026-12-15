@@ -1,0 +1,2 @@
+RewriteEngine On
+RewriteRule ^(page1|page2)/?$ /index.html [L]
