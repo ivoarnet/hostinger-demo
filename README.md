@@ -2,6 +2,16 @@
 
 A Vite/React static site with `/page1` and `/page2`. Page 2 lists and creates messages using PocketBase's REST API.
 
+## Sample API
+
+The site also includes a standalone PHP endpoint at `GET /api/hello.php`. It returns JSON:
+
+```json
+{"message":"Hello from the sample API!"}
+```
+
+PHP must be enabled on the hosting server. Vite does not execute PHP, so to try the endpoint locally, run `php -S 127.0.0.1:8000 -t public` and visit `http://127.0.0.1:8000/api/hello.php`. Other methods return HTTP 405.
+
 ## PocketBase setup
 
 The supplied PocketBase server is configured in `.env`. It must be running separately from this static site. For your own server, follow the [PocketBase deployment guide](https://pocketbase.io/docs/going-to-production/) and expose it over HTTPS when the site uses HTTPS; Hostinger shared web hosting serves the static site but does not run the PocketBase server.
